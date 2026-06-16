@@ -1,0 +1,55 @@
+{
+  "name": "zametki",
+  "version": "1.0.0",
+  "description": "Приложение для заметок и событий",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "start:exe": "electron .",
+    "build": "tsc && vite build && electron-builder",
+    "build:portable": "tsc && vite build && electron-builder --win portable",
+    "preview": "vite preview",
+    "voice:model": "node scripts/download-vosk-model.mjs"
+  },
+  "build": {
+    "appId": "com.zametki.app",
+    "productName": "Zametki",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "msedge-tts": "^2.0.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uuid": "^11.0.3",
+    "vosk-browser": "^0.0.8"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "adm-zip": "^0.5.17",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "tar": "^7.5.16",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-plugin-electron": "^0.28.8",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  }
+}
